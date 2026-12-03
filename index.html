@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de Control de Autobuses</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ============ LOGIN (LoginFrame) ============ -->
+  <main id="vista-login" class="login" hidden>
+    <section class="login-marca" aria-hidden="true">
+      <div class="marca-badge"></div>
+      <h1 class="marca-titulo">Control de Autobuses</h1>
+      <p class="marca-sub">Gestion de rutas, choferes<br>y asignaciones en un solo lugar</p>
+    </section>
+
+    <section class="login-form-wrap">
+      <form id="form-login" class="login-form" novalidate>
+        <h2>Bienvenido de nuevo</h2>
+        <p class="muted">Ingresa tus credenciales para continuar</p>
+
+        <label class="login-label" for="login-usuario">Usuario</label>
+        <div class="pill">
+          <span class="pill-icono" aria-hidden="true"></span>
+          <input id="login-usuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </div>
+
+        <label class="login-label" for="login-password">Contraseña</label>
+        <div class="pill">
+          <span class="pill-icono" aria-hidden="true"></span>
+          <input id="login-password" type="password" autocomplete="current-password" required>
+          <button id="btn-ojo" type="button" class="pill-ojo" aria-label="Mostrar contraseña" aria-pressed="false">👁</button>
+        </div>
+
+        <p id="login-error" class="login-error" role="alert"></p>
+        <button id="btn-login" type="submit" class="btn-login">Iniciar sesión</button>
+
+        <div class="login-ayuda">
+          <strong>Credenciales de prueba</strong>
+          <span>admin / admin123 &nbsp;·&nbsp; operador / operador123</span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!--APLICACION (MainFrame)-->
+  <div id="vista-app" class="app" hidden>
+    <header class="app-header">
+      <h1>🚌&nbsp; Control de Autobuses</h1>
+      <div class="app-usuario">
+        <span id="usuario-actual"></span>
+        <button id="btn-salir" type="button" class="btn btn-secundario">Cerrar sesión</button>
+      </div>
+    </header>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Módulos"></nav>
+    <main class="contenido" id="contenido"></main>
+  </div>
+
+  <div id="avisos" class="avisos" aria-live="polite"></div>
+
+  <dialog id="dlg-confirmar" class="dialogo">
+    <form method="dialog">
+      <h2>Confirmar</h2>
+      <p id="dlg-mensaje"></p>
+      <div class="dialogo-botones">
+        <button value="no" class="btn btn-secundario">Cancelar</button>
+        <button value="si" class="btn btn-peligro" id="dlg-si">Eliminar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

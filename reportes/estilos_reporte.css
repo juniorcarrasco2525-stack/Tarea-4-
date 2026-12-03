@@ -1,0 +1,179 @@
+
+/* Estilos del reporte Selenium - Control de Autobuses */
+:root {
+  --primary: #17375e;
+  --accent: #009688;
+  --bg: #f4f6fa;
+  --border: #dfe3e9;
+}
+
+body {
+  margin: 0;
+  padding: 0 0 40px;
+  background: var(--bg);
+  color: #212529;
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  font-size: 14px;
+}
+
+/* Encabezado */
+h1 {
+  margin: 0 0 24px;
+  padding: 28px 32px;
+  color: #fff;
+  font-size: 26px;
+  background: linear-gradient(135deg, var(--primary), #0f2642);
+  border-bottom: 5px solid var(--accent);
+}
+
+h1 + p {
+  margin: 0 32px 16px;
+  color: #6c757d;
+}
+
+h2 {
+  margin: 24px 32px 10px;
+  color: var(--primary);
+  font-size: 18px;
+}
+
+/* Secciones como tarjetas */
+#environment, .summary, #results-table {
+  margin-left: 32px;
+  margin-right: 32px;
+}
+
+#environment {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#environment td {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+#environment tr td:first-child {
+  background: #eef2f7;
+  font-weight: 600;
+  width: 140px;
+}
+
+/* Resumen y filtros */
+.summary p {
+  margin: 6px 0;
+}
+
+.summary .filters {
+  margin: 14px 0;
+}
+
+.filters .filter, .filter {
+  display: inline-block;
+  margin: 3px 6px 3px 0;
+  padding: 4px 12px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.passed { color: #00796b; }
+.failed, .error { color: #c62828; }
+.skipped { color: #b26a00; }
+
+/* Tabla de resultados */
+#results-table {
+  width: calc(100% - 64px);
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(15, 38, 66, .08);
+}
+
+#results-table th {
+  padding: 12px 14px;
+  background: var(--primary);
+  color: #fff;
+  text-align: left;
+  font-weight: 600;
+}
+
+#results-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+#results-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+#results-table tbody tr:hover {
+  background: #eaf6f4;
+}
+
+/* Estado: PASSED / FAILED como etiqueta */
+.col-result {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+tbody.passed .col-result, td.col-result.passed {
+  color: #00796b;
+}
+
+tbody.failed .col-result, td.col-result.failed {
+  color: #c62828;
+}
+
+tbody.passed .col-result::before,
+tbody.failed .col-result::before {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.col-name {
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  color: var(--primary);
+}
+
+/* Detalles y capturas */
+.extras-row td, .extraHTML {
+  background: #f1f5f9;
+}
+
+.media img, .media-container img, #results-table img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(15, 38, 66, .15);
+}
+
+/* LOG: texto completamente blanco */
+.log {
+  background: #0f2642;
+  color: #ffffff !important;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.log * {
+  color: #ffffff !important;
+}
+
+a {
+  color: var(--accent);
+}
